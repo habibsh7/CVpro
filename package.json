@@ -1,0 +1,13 @@
+{
+  "name": "ai-cv-builder-pro",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {},
+  "keywords": ["cv", "resume", "ai", "builder", "portfolio"],
+  "author": "CV Builder Pro Team",
+  "license": "MIT"
+}

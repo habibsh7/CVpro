@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Builder Pro - AI Powered Resume Builder</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-file-alt"></i>
+                <span>CVBuilder Pro</span>
+            </div>
+            <div class="nav-links">
+                <a href="#dashboard" class="nav-link active" data-page="dashboard">
+                    <i class="fas fa-home"></i> Dashboard
+                </a>
+                <a href="#builder" class="nav-link" data-page="builder">
+                    <i class="fas fa-edit"></i> CV Builder
+                </a>
+                <a href="#templates" class="nav-link" data-page="templates">
+                    <i class="fas fa-palette"></i> Templates
+                </a>
+                <a href="#analytics" class="nav-link" data-page="analytics">
+                    <i class="fas fa-chart-bar"></i> Analytics
+                </a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-outline" id="saveBtn">
+                    <i class="fas fa-save"></i> Save
+                </button>
+                <button class="btn btn-primary" id="exportBtn">
+                    <i class="fas fa-file-export"></i> Export
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        <!-- Dashboard Page -->
+        <div id="dashboard-page" class="page active">
+            <div class="dashboard-header">
+                <h1>Welcome to CV Builder Pro</h1>
+                <p>Create professional CVs with AI-powered tools and real-time analytics</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="cvScore">-</div>
+                        <div class="stat-label">CV Score</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="completeness">-</div>
+                        <div class="stat-label">Completeness</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="atsScore">-</div>
+                        <div class="stat-label">ATS Score</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="improvements">-</div>
+                        <div class="stat-label">Improvements</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-actions">
+                <div class="action-card" onclick="cvBuilder.navigateToPage('builder')">
+                    <div class="action-icon">
+                        <i class="fas fa-plus"></i>
+                    </div>
+                    <h3>Create New CV</h3>
+                    <p>Start building your professional CV from scratch</p>
+                </div>
+                <div class="action-card" onclick="cvBuilder.importFromLinkedIn()">
+                    <div class="action-icon">
+                        <i class="fab fa-linkedin"></i>
+                    </div>
+                    <h3>Import from LinkedIn</h3>
+                    <p>Quickly import your profile data from LinkedIn</p>
+                </div>
+                <div class="action-card" onclick="cvBuilder.navigateToPage('templates')">
+                    <div class="action-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Browse Templates</h3>
+                    <p>Choose from professional CV templates</p>
+                </div>
+            </div>
+
+            <div class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <i class="fas fa-file-alt"></i>
+                        <div class="activity-info">
+                            <div class="activity-title">Software Engineer CV</div>
+                            <div class="activity-time">Last updated 2 hours ago</div>
+                        </div>
+                        <div class="activity-score">85%</div>
+                    </div>
+                    <div class="activity-item">
+                        <i class="fas fa-chart-bar"></i>
+                        <div class="activity-info">
+                            <div class="activity-title">ATS Analysis Completed</div>
+                            <div class="activity-time">Yesterday at 14:30</div>
+                        </div>
+                        <div class="activity-score">78%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CV Builder Page -->
+        <div id="builder-page" class="page">
+            <div class="builder-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>CV Sections</h3>
+                        <div class="section-list">
+                            <div class="section-item active" data-section="personal">
+                                <i class="fas fa-user"></i>
+                                <span>Personal Info</span>
+                            </div>
+                            <div class="section-item" data-section="summary">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Summary</span>
+                            </div>
+                            <div class="section-item" data-section="experience">
+                                <i class="fas fa-briefcase"></i>
+                                <span>Experience</span>
+                            </div>
+                            <div class="section-item" data-section="education">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Education</span>
+                            </div>
+                            <div class="section-item" data-section="skills">
+                                <i class="fas fa-tools"></i>
+                                <span>Skills</span>
+                            </div>
+                            <div class="section-item" data-section="projects">
+                                <i class="fas fa-project-diagram"></i>
+                                <span>Projects</span>
+                            </div>
+                            <div class="section-item" data-section="certifications">
+                                <i class="fas fa-award"></i>
+                                <span>Certifications</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3>AI Tools</h3>
+                        <div class="tool-list">
+                            <div class="tool-item" data-tool="cover-letter">
+                                <i class="fas fa-envelope-open-text"></i>
+                                <span>Cover Letter</span>
+                            </div>
+                            <div class="tool-item" data-tool="ats-analyzer">
+                                <i class="fas fa-search"></i>
+                                <span>ATS Analyzer</span>
+                            </div>
+                            <div class="tool-item" data-tool="cv-analyzer">
+                                <i class="fas fa-chart-line"></i>
+                                <span>CV Analysis</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Main Content -->
+                <main class="main-content">
+                    <!-- Form Panel -->
+                    <section class="form-panel">
+                        <div class="panel-header">
+                            <h2 id="sectionTitle">Personal Information</h2>
+                            <div class="panel-actions">
+                                <button class="btn btn-sm btn-outline" id="clearSection">
+                                    <i class="fas fa-eraser"></i> Clear
+                                </button>
+                                <button class="btn btn-sm btn-primary" id="aiEnhance">
+                                    <i class="fas fa-magic"></i> AI Enhance
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-content">
+                            <!-- Personal Information Form -->
+                            <div id="personal-form" class="form-section active">
+                                <div class="form-grid">
+                                    <div class="form-group">
+                                        <label for="fullName"><i class="fas fa-user"></i> Full Name *</label>
+                                        <input type="text" id="fullName" name="fullName" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="jobTitle"><i class="fas fa-briefcase"></i> Professional Title *</label>
+                                        <input type="text" id="jobTitle" name="jobTitle" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="email"><i class="fas fa-envelope"></i> Email *</label>
+                                        <input type="email" id="email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                                        <input type="tel" id="phone" name="phone">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="location"><i class="fas fa-map-marker-alt"></i> Location</label>
+                                        <input type="text" id="location" name="location">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="linkedin"><i class="fab fa-linkedin"></i> LinkedIn</label>
+                                        <input type="url" id="linkedin" name="linkedin">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Summary Form -->
+                            <div id="summary-form" class="form-section">
+                                <div class="form-group">
+                                    <label for="professionalSummary">Professional Summary</label>
+                                    <textarea id="professionalSummary" name="professionalSummary" rows="6"></textarea>
+                                </div>
+                                <div class="ai-suggestions">
+                                    <h4>AI Suggestions</h4>
+                                    <div class="suggestion-cards">
+                                        <div class="suggestion-card">
+                                            <div class="suggestion-header">
+                                                <i class="fas fa-user-tie"></i>
+                                                <span>Professional</span>
+                                            </div>
+                                            <p>Results-driven professional with extensive experience...</p>
+                                            <button class="btn btn-sm btn-outline" onclick="useSuggestion('professional')">
+                                                Use This
+                                            </button>
+                                        </div>
+                                        <div class="suggestion-card">
+                                            <div class="suggestion-header">
+                                                <i class="fas fa-rocket"></i>
+                                                <span>Modern</span>
+                                            </div>
+                                            <p>Innovative tech enthusiast passionate about building scalable solutions...</p>
+                                            <button class="btn btn-sm btn-outline" onclick="useSuggestion('modern')">
+                                                Use This
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Experience Form -->
+                            <div id="experience-form" class="form-section">
+                                <div class="section-controls">
+                                    <button class="btn btn-primary" onclick="addExperience()">
+                                        <i class="fas fa-plus"></i> Add Experience
+                                    </button>
+                                    <button class="btn btn-outline" onclick="importFromLinkedIn()">
+                                        <i class="fab fa-linkedin"></i> Import from LinkedIn
+                                    </button>
+                                </div>
+                                <div id="experience-container" class="dynamic-container"></div>
+                            </div>
+
+                            <!-- Education Form -->
+                            <div id="education-form" class="form-section">
+                                <div class="section-controls">
+                                    <button class="btn btn-primary" onclick="addEducation()">
+                                        <i class="fas fa-plus"></i> Add Education
+                                    </button>
+                                </div>
+                                <div id="education-container" class="dynamic-container"></div>
+                            </div>
+
+                            <!-- Skills Form -->
+                            <div id="skills-form" class="form-section">
+                                <div class="skills-categories">
+                                    <div class="skills-category">
+                                        <h4><i class="fas fa-code"></i> Technical Skills</h4>
+                                        <div class="skills-input-group">
+                                            <textarea id="technicalSkills" name="technicalSkills" rows="4"></textarea>
+                                            <button class="btn btn-sm btn-outline" onclick="suggestTechnicalSkills()">
+                                                <i class="fas fa-lightbulb"></i> Suggest
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <div class="skills-category">
+                                        <h4><i class="fas fa-users"></i> Soft Skills</h4>
+                                        <textarea id="softSkills" name="softSkills" rows="3"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Projects Form -->
+                            <div id="projects-form" class="form-section">
+                                <div class="section-controls">
+                                    <button class="btn btn-primary" onclick="addProject()">
+                                        <i class="fas fa-plus"></i> Add Project
+                                    </button>
+                                </div>
+                                <div id="projects-container" class="dynamic-container"></div>
+                            </div>
+
+                            <!-- Certifications Form -->
+                            <div id="certifications-form" class="form-section">
+                                <div class="section-controls">
+                                    <button class="btn btn-primary" onclick="addCertification()">
+                                        <i class="fas fa-plus"></i> Add Certification
+                                    </button>
+                                </div>
+                                <div id="certifications-container" class="dynamic-container"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Preview Panel -->
+                    <section class="preview-panel">
+                        <div class="panel-header">
+                            <h2>Live Preview</h2>
+                            <div class="preview-controls">
+                                <select id="templateSelector" class="template-selector">
+                                    <option value="professional">Professional</option>
+                                    <option value="modern">Modern</option>
+                                    <option value="creative">Creative</option>
+                                </select>
+                                <button class="btn btn-sm btn-outline" onclick="refreshPreview()">
+                                    <i class="fas fa-sync-alt"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="preview-container">
+                            <div id="cv-preview" class="cv-preview"></div>
+                        </div>
+
+                        <!-- AI Tools Panel -->
+                        <div class="ai-tools-panel">
+                            <div class="tool-tabs">
+                                <button class="tool-tab active" data-tool="cover-letter">
+                                    <i class="fas fa-envelope"></i> Cover Letter
+                                </button>
+                                <button class="tool-tab" data-tool="ats-analyzer">
+                                    <i class="fas fa-chart-bar"></i> ATS Score
+                                </button>
+                                <button class="tool-tab" data-tool="cv-analyzer">
+                                    <i class="fas fa-chart-line"></i> CV Analysis
+                                </button>
+                            </div>
+
+                            <div class="tool-content">
+                                <!-- Cover Letter Tool -->
+                                <div id="cover-letter-tool" class="tool-pane active">
+                                    <div class="tool-header">
+                                        <h4>AI Cover Letter Generator</h4>
+                                        <div class="tone-selector">
+                                            <label>Tone:</label>
+                                            <select id="coverLetterTone">
+                                                <option value="professional">Professional</option>
+                                                <option value="modern">Modern</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Job Title</label>
+                                        <input type="text" id="coverLetterJobTitle">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Company Name</label>
+                                        <input type="text" id="coverLetterCompany">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Job Description</label>
+                                        <textarea id="coverLetterJobDesc" rows="4"></textarea>
+                                    </div>
+                                    <button class="btn btn-primary btn-block" onclick="generateCoverLetter()">
+                                        <i class="fas fa-magic"></i> Generate Cover Letter
+                                    </button>
+                                    <div id="coverLetterResult" class="result-container"></div>
+                                </div>
+
+                                <!-- ATS Analyzer Tool -->
+                                <div id="ats-analyzer-tool" class="tool-pane">
+                                    <div class="tool-header">
+                                        <h4>ATS Compatibility Analyzer</h4>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Target Job Description</label>
+                                        <textarea id="atsJobDesc" rows="4"></textarea>
+                                    </div>
+                                    <button class="btn btn-primary btn-block" onclick="analyzeATS()">
+                                        <i class="fas fa-search"></i> Analyze ATS Score
+                                    </button>
+                                    <div id="atsResult" class="result-container"></div>
+                                </div>
+
+                                <!-- CV Analyzer Tool -->
+                                <div id="cv-analyzer-tool" class="tool-pane">
+                                    <div class="tool-header">
+                                        <h4>CV Content Analysis</h4>
+                                    </div>
+                                    <div class="analysis-stats">
+                                        <div class="stat-card">
+                                            <div class="stat-value" id="readabilityScore">-</div>
+                                            <div class="stat-label">Readability</div>
+                                        </div>
+                                        <div class="stat-card">
+                                            <div class="stat-value" id="contentStrength">-</div>
+                                            <div class="stat-label">Strength</div>
+                                        </div>
+                                        <div class="stat-card">
+                                            <div class="stat-value" id="keywordDensity">-</div>
+                                            <div class="stat-label">Keywords</div>
+                                        </div>
+                                    </div>
+                                    <button class="btn btn-primary btn-block" onclick="analyzeCV()">
+                                        <i class="fas fa-chart-line"></i> Analyze CV
+                                    </button>
+                                    <div id="cvAnalysisResult" class="result-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </main>
+            </div>
+        </div>
+
+        <!-- Templates Page -->
+        <div id="templates-page" class="page">
+            <div class="templates-header">
+                <h1>CV Templates</h1>
+                <p>Choose from professionally designed templates</p>
+            </div>
+
+            <div class="templates-grid">
+                <div class="template-card" data-template="professional">
+                    <div class="template-preview professional-preview">
+                        <div class="template-demo">
+                            <div class="demo-header">
+                                <div class="demo-name">John Doe</div>
+                                <div class="demo-title">Software Engineer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Professional</h3>
+                        <p>Clean and traditional design</p>
+                        <button class="btn btn-primary" onclick="selectTemplate('professional')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="modern">
+                    <div class="template-preview modern-preview">
+                        <div class="template-demo">
+                            <div class="demo-header modern">
+                                <div class="demo-name">John Doe</div>
+                                <div class="demo-title">Software Engineer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Modern</h3>
+                        <p>Contemporary design with gradients</p>
+                        <button class="btn btn-primary" onclick="selectTemplate('modern')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+
+                <div class="template-card" data-template="creative">
+                    <div class="template-preview creative-preview">
+                        <div class="template-demo">
+                            <div class="demo-header creative">
+                                <div class="demo-name">John Doe</div>
+                                <div class="demo-title">Software Engineer</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="template-info">
+                        <h3>Creative</h3>
+                        <p>Unique and eye-catching design</p>
+                        <button class="btn btn-primary" onclick="selectTemplate('creative')">
+                            Use Template
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Analytics Page -->
+        <div id="analytics-page" class="page">
+            <div class="analytics-header">
+                <h1>CV Analytics</h1>
+                <p>Track your CV performance and get improvement suggestions</p>
+            </div>
+
+            <div class="analytics-content">
+                <div class="analytics-main">
+                    <div class="score-card">
+                        <div class="score-circle">
+                            <div class="score-value" id="overallScore">-</div>
+                            <div class="score-label">Overall Score</div>
+                        </div>
+                        <div class="score-breakdown">
+                            <div class="breakdown-item">
+                                <span>Content Quality</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                                <span>75%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>ATS Compatibility</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 68%"></div>
+                                </div>
+                                <span>68%</span>
+                            </div>
+                            <div class="breakdown-item">
+                                <span>Design & Structure</span>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 82%"></div>
+                                </div>
+                                <span>82%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="improvements-section">
+                        <h3>Recommended Improvements</h3>
+                        <div class="improvements-list">
+                            <div class="improvement-item">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div class="improvement-text">
+                                    <strong>Add more quantifiable achievements</strong>
+                                    <p>Include numbers and percentages to showcase impact</p>
+                                </div>
+                            </div>
+                            <div class="improvement-item">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div class="improvement-text">
+                                    <strong>Optimize for keywords</strong>
+                                    <p>Add more industry-specific terminology</p>
+                                </div>
+                            </div>
+                            <div class="improvement-item">
+                                <i class="fas fa-exclamation-circle"></i>
+                                <div class="improvement-text">
+                                    <strong>Improve section structure</strong>
+                                    <p>Ensure consistent formatting throughout</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-sidebar">
+                    <div class="metric-card">
+                        <h4>CV Completeness</h4>
+                        <div class="metric-value">85%</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 85%"></div>
+                        </div>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Word Count</h4>
+                        <div class="metric-value">427</div>
+                        <p>Optimal range: 400-600 words</p>
+                    </div>
+
+                    <div class="metric-card">
+                        <h4>Skills Match</h4>
+                        <div class="metric-value">78%</div>
+                        <p>Based on your target industry</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="coverLetterModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Generated Cover Letter</h3>
+                <button class="close-btn" onclick="closeModal('coverLetterModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="coverLetterContent" class="cover-letter-content"></div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" onclick="copyCoverLetter()">
+                        <i class="fas fa-copy"></i> Copy to Clipboard
+                    </button>
+                    <button class="btn btn-outline" onclick="downloadCoverLetter()">
+                        <i class="fas fa-download"></i> Download
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="exportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Export CV</h3>
+                <button class="close-btn" onclick="closeModal('exportModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="export-options">
+                    <div class="export-option" onclick="exportPDF()">
+                        <i class="fas fa-file-pdf"></i>
+                        <div class="export-info">
+                            <h4>PDF Document</h4>
+                            <p>High-quality PDF for job applications</p>
+                        </div>
+                    </div>
+                    <div class="export-option" onclick="exportDOCX()">
+                        <i class="fas fa-file-word"></i>
+                        <div class="export-info">
+                            <h4>Word Document</h4>
+                            <p>Editable .docx format</p>
+                        </div>
+                    </div>
+                    <div class="export-option" onclick="exportHTML()">
+                        <i class="fas fa-file-code"></i>
+                        <div class="export-info">
+                            <h4>HTML Portfolio</h4>
+                            <p>Online portfolio website</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3 id="loadingTitle">Processing</h3>
+            <p id="loadingMessage">Please wait...</p>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notificationContainer" class="notification-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
